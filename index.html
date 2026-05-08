@@ -189,13 +189,25 @@
 
     /* ─── LATEST STRIP ────────────────────────────────────────────────────── */
     .latest-strip {
-      background: rgba(14,28,46,0.45);
+      background: rgba(28,16,9,0.50);
       border-top: 1px solid var(--border-xs);
       border-bottom: 1px solid var(--border-xs);
     }
 
     /* ─── QUOTE ───────────────────────────────────────────────────────────── */
     .quote-section { padding: 5rem 0; }
+    .quote-section blockquote {
+      position: relative; display: inline-block;
+      padding: 0 2rem;
+    }
+    .quote-section blockquote::before,
+    .quote-section blockquote::after {
+      content: ''; position: absolute; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--crimson-dim), transparent);
+    }
+    .quote-section blockquote::before { left: 0; }
+    .quote-section blockquote::after  { right: 0; }
     .quote-text {
       font-size: clamp(1.2rem, 2.5vw, 1.45rem);
       line-height: 1.75; color: var(--gold-light);
@@ -227,7 +239,7 @@
   </a>
   <button class="nav-toggle" onclick="this.nextElementSibling.classList.toggle('open')">Menu</button>
   <ul class="nav-links">
-    <li><a href="index.html" class="active">Ballina</a></li>
+    <li><a href="index.html" class="active">Kryesore</a></li>
     <li><a href="sermons.html">Predikime</a></li>
     <li><a href="videos.html">Video</a></li>
     <li><a href="articles.html">Artikuj</a></li>
