@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video – Theodhor Sadikja</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .videos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2rem; }
+
+    .video-card {
+      background: rgba(14,28,46,0.65);
+      border: 1px solid var(--border-s);
+      border-radius: 3px; overflow: hidden;
+      transition: all 0.25s;
+    }
+    .video-card:hover { border-color: var(--border); transform: translateY(-3px); box-shadow: 0 16px 48px rgba(0,0,0,0.5); }
+
+    .video-embed { position: relative; padding-bottom: 56.25%; background: var(--ink-mid); }
+    .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+
+    .video-info { padding: 1.35rem 1.5rem 1.6rem; }
+    .video-cat { font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.45rem; }
+    .video-title { font-family: 'Cinzel', serif; font-size: 0.92rem; font-weight: 600; color: var(--white); line-height: 1.35; margin-bottom: 0.4rem; }
+    .video-date { font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin-bottom: 0.55rem; }
+    .video-desc { font-size: 0.88rem; color: rgba(255,255,255,0.48); line-height: 1.6; }
+
+    .empty-msg {
+      text-align: center; padding: 6rem 0;
+    }
+    .empty-cross { font-size: 2.5rem; color: var(--gold-dim); opacity: 0.3; display: block; margin-bottom: 1.25rem; }
+    .empty-msg h3 { font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .empty-msg p { font-size: 0.9rem; color: rgba(255,255,255,0.28); font-style: italic; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">
+    <span class="nav-cross">☩</span>
+    <div class="nav-name-wrap">
+      <span class="nav-name">Theodhor Sadikja</span>
+      <span class="nav-subtitle">Teolog · Protopsalt</span>
+    </div>
+  </a>
+  <button class="nav-toggle" onclick="this.nextElementSibling.classList.toggle('open')">Menu</button>
+  <ul class="nav-links">
+    <li><a href="index.html">Ballina</a></li>
+    <li><a href="sermons.html">Predikime</a></li>
+    <li><a href="videos.html" class="active">Video</a></li>
+    <li><a href="articles.html">Artikuj</a></li>
+    <li><a href="about.html">Rreth meje</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <span class="section-label">Psalmodia & Korali Byzantine</span>
+    <h1 class="section-title">Video</h1>
+    <div class="ornament mt-4"><span class="ornament-symbol">☩</span></div>
+  </div>
+</div>
+
+<div class="container" style="padding-bottom:6rem;">
+  <div id="videosContainer"></div>
+</div>
+
+<footer>
+  <span class="footer-cross">☩</span>
+  <p>Theodhor Sadikja &nbsp;&mdash;&nbsp; Teolog &amp; Protopsalt</p>
+  <p>Kisha &ldquo;Ap. Pavli dhe Shën Asti&rdquo; &nbsp;&middot;&nbsp; Durrës, Shqipëri</p>
+</footer>
+
+<script src="data.js"></script>
+<script>
+  function getYouTubeId(url) {
+    if (!url) return null;
+    const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+    return m ? m[1] : null;
+  }
+
+  function render() {
+    const videos = SiteData.getAll('videos');
+    const c = document.getElementById('videosContainer');
+    if (!videos.length) {
+      c.innerHTML = `<div class="empty-msg"><span class="empty-cross">☩</span><h3>Video do të shtohen së shpejti</h3><p>Regjistrimet e psalmodisë dhe koralit do të jenë disponibël këtu.</p></div>`;
+      return;
+    }
+    c.className = 'videos-grid';
+    c.innerHTML = videos.map(v => {
+      const id = getYouTubeId(v.url);
+      const embed = id
+        ? `<div class="video-embed"><iframe src="https://www.youtube.com/embed/${id}" allowfullscreen loading="lazy"></iframe></div>`
+        : `<div class="video-embed" style="padding-bottom:0;height:180px;display:flex;align-items:center;justify-content:center;"><span style="color:var(--text-muted);font-style:italic;font-size:0.85rem;">Lidhje e pavlefshme</span></div>`;
+      return `<div class="video-card">${embed}<div class="video-info"><div class="video-cat">${v.category || 'Psalmodia'}</div><div class="video-title">${v.title}</div><div class="video-date">${v.date || ''}</div>${v.description ? `<div class="video-desc">${v.description}</div>` : ''}</div></div>`;
+    }).join('');
+  }
+  render();
+</script>
+</body>
+</html>

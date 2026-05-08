@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artikuj – Theodhor Sadikja</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .articles-list { display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .article-row {
+      background: rgba(14,28,46,0.65);
+      border: 1px solid var(--border-s);
+      border-radius: 3px; padding: 2rem 2.25rem;
+      cursor: pointer; transition: all 0.22s;
+      display: grid; grid-template-columns: 1fr 88px;
+      gap: 2rem; align-items: start;
+      position: relative; overflow: hidden;
+    }
+    .article-row::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 2px; background: var(--gold); opacity: 0;
+      transition: opacity 0.22s;
+    }
+    .article-row:hover { border-color: var(--border); box-shadow: 0 8px 32px rgba(0,0,0,0.4); transform: translateX(3px); }
+    .article-row:hover::before { opacity: 1; }
+
+    .ar-category { font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+    .ar-title { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 600; color: var(--white); line-height: 1.3; margin-bottom: 0.65rem; }
+    .ar-abstract { font-size: 0.9rem; color: rgba(255,255,255,0.48); line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 1rem; }
+    .ar-read { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+    .ar-year { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.8rem; color: var(--crimson); opacity: 0.7; text-align: right; line-height: 1.1; }
+
+    /* Detail */
+    #detailView { display: none; }
+
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'Cinzel', serif; font-size: 0.65rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); background: none; border: none;
+      cursor: pointer; padding: 0; margin-bottom: 2.5rem;
+      transition: color 0.2s;
+    }
+    .back-btn:hover { color: var(--gold-light); }
+
+    .detail-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--white); line-height: 1.15;
+      margin-bottom: 1.25rem; max-width: 740px;
+    }
+    .detail-meta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .detail-meta span { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
+
+    .detail-body { max-width: 700px; font-size: 1.08rem; line-height: 1.9; color: rgba(255,255,255,0.85); }
+    .detail-body h3 { font-family: 'Cinzel', serif; font-size: 1.05rem; color: var(--gold-light); margin: 2.5rem 0 0.9rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-s); }
+    .detail-body p { margin-bottom: 1.3rem; }
+    .detail-body em { color: var(--gold-light); }
+    .detail-body strong { color: var(--white); font-weight: 600; }
+
+    .empty-msg { padding: 4rem 0; text-align: center; font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">
+    <span class="nav-cross">☩</span>
+    <div class="nav-name-wrap">
+      <span class="nav-name">Theodhor Sadikja</span>
+      <span class="nav-subtitle">Teolog · Protopsalt</span>
+    </div>
+  </a>
+  <button class="nav-toggle" onclick="this.nextElementSibling.classList.toggle('open')">Menu</button>
+  <ul class="nav-links">
+    <li><a href="index.html">Ballina</a></li>
+    <li><a href="sermons.html">Predikime</a></li>
+    <li><a href="videos.html">Video</a></li>
+    <li><a href="articles.html" class="active">Artikuj</a></li>
+    <li><a href="about.html">Rreth meje</a></li>
+  </ul>
+</nav>
+
+<!-- LIST -->
+<div id="listView">
+  <div class="page-hero">
+    <div class="container">
+      <span class="section-label">Studime & Punime Akademike</span>
+      <h1 class="section-title">Artikuj & Referate</h1>
+      <div class="ornament mt-4"><span class="ornament-symbol">☩</span></div>
+    </div>
+  </div>
+  <div class="container" style="padding-bottom:6rem;">
+    <div id="articlesList" class="articles-list"></div>
+  </div>
+</div>
+
+<!-- DETAIL -->
+<div id="detailView">
+  <div class="container" style="padding:3.5rem 2.5rem 6rem;">
+    <button class="back-btn" onclick="showList()">&larr; Kthehu te artikujt</button>
+    <h1 id="dTitle" class="detail-title"></h1>
+    <div id="dMeta" class="detail-meta"></div>
+    <div class="ornament" style="margin-bottom:2.5rem;"><span class="ornament-symbol">☩</span></div>
+    <div id="dBody" class="detail-body"></div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-cross">☩</span>
+  <p>Theodhor Sadikja &nbsp;&mdash;&nbsp; Teolog &amp; Protopsalt</p>
+  <p>Kisha &ldquo;Ap. Pavli dhe Shën Asti&rdquo; &nbsp;&middot;&nbsp; Durrës, Shqipëri</p>
+</footer>
+
+<script src="data.js"></script>
+<script>
+  function renderList() {
+    const articles = SiteData.getAll('articles');
+    const el = document.getElementById('articlesList');
+    if (!articles.length) { el.innerHTML = '<p class="empty-msg">Akoma nuk ka artikuj të postuar.</p>'; return; }
+    el.innerHTML = articles.map(a => `
+      <div class="article-row" onclick="showDetail(${a.id})">
+        <div>
+          <div class="ar-category">${a.category || 'Artikull'}</div>
+          <div class="ar-title">${a.title}</div>
+          <div class="ar-abstract">${a.abstract || ''}</div>
+          <span class="ar-read">Lexo artikullin &rarr;</span>
+        </div>
+        <div class="ar-year">${a.date || ''}</div>
+      </div>`).join('');
+  }
+
+  function showDetail(id) {
+    const a = SiteData.getById('articles', id);
+    if (!a) return;
+    document.getElementById('dTitle').textContent = a.title;
+    document.getElementById('dMeta').innerHTML = `<span class="badge">${a.category || 'Artikull'}</span><span>${a.date || ''}</span>`;
+    document.getElementById('dBody').innerHTML = a.content || '';
+    document.getElementById('listView').style.display = 'none';
+    document.getElementById('detailView').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    history.pushState({ id }, '', `?id=${id}`);
+  }
+
+  function showList() {
+    document.getElementById('listView').style.display = 'block';
+    document.getElementById('detailView').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    history.pushState({}, '', 'articles.html');
+  }
+
+  const p = new URLSearchParams(location.search);
+  if (p.get('id')) showDetail(parseInt(p.get('id')));
+  window.addEventListener('popstate', e => e.state?.id ? showDetail(e.state.id) : showList());
+  renderList();
+</script>
+</body>
+</html>

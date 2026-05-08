@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theodhor Sadikja – Teolog & Protopsalt</title>
+  <meta name="description" content="Faqja zyrtare e Theodhor Sadikjas — Teolog, Protopsalt i Kishës 'Ap. Pavli dhe Shën Asti', Durrës.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ─── HERO ─────────────────────────────────────────────────────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 90vh;
+    }
+
+    .hero-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 4rem 6rem 2.5rem;
+    }
+
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .hero-eyebrow-line { width: 32px; height: 1px; background: var(--gold); }
+    .hero-eyebrow-text {
+      font-family: 'Cinzel', serif; font-size: 0.6rem;
+      letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold);
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 6vw, 5.2rem);
+      font-weight: 700; font-style: italic; line-height: 0.95;
+      color: var(--white); margin-bottom: 0.5rem;
+    }
+    .hero-name span { display: block; color: var(--gold-light); }
+
+    .hero-role {
+      font-family: 'Cinzel', serif; font-size: 0.72rem;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 2rem;
+    }
+
+    .hero-desc {
+      max-width: 440px; font-size: 1.1rem; line-height: 1.82;
+      color: rgba(255,255,255,0.65); font-style: italic;
+      margin-bottom: 2.75rem;
+    }
+
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* Image side */
+    .hero-image {
+      position: relative;
+      background: var(--ink-mid);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-image::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(140,30,30,0.08) 0%, transparent 55%);
+    }
+
+    /* Decorative frame inside image panel */
+    .hero-frame {
+      position: absolute; inset: 2rem;
+      border: 1px solid var(--border-s);
+      pointer-events: none; z-index: 1;
+    }
+    .hero-frame-corner {
+      position: absolute; width: 24px; height: 24px;
+    }
+    .hero-frame-corner.tl { top: -1px; left: -1px; border-top: 1px solid var(--gold-dim); border-left: 1px solid var(--gold-dim); }
+    .hero-frame-corner.tr { top: -1px; right: -1px; border-top: 1px solid var(--gold-dim); border-right: 1px solid var(--gold-dim); }
+    .hero-frame-corner.bl { bottom: -1px; left: -1px; border-bottom: 1px solid var(--gold-dim); border-left: 1px solid var(--gold-dim); }
+    .hero-frame-corner.br { bottom: -1px; right: -1px; border-bottom: 1px solid var(--gold-dim); border-right: 1px solid var(--gold-dim); }
+
+    .hero-image img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center center;
+      display: block; z-index: 2; position: relative;
+    }
+    /* soft dark vignette over photo so frame corners stay visible */
+    .hero-image::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 3;
+      background: linear-gradient(to right, rgba(8,15,26,0.22) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    /* ─── FEATURE SECTION ─────────────────────────────────────────────────── */
+    .section { padding: 5.5rem 0; }
+
+    .feature-card {
+      background: rgba(28,16,9,0.70);
+      border: 1px solid var(--border-s);
+      border-radius: 3px;
+      padding: 2.5rem 2rem;
+      text-decoration: none; display: block; color: inherit;
+      position: relative; overflow: hidden;
+      transition: all 0.28s;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 2px; height: 0;
+      background: var(--gold);
+      transition: height 0.3s;
+    }
+    .feature-card:hover { border-color: var(--border); transform: translateY(-4px); box-shadow: 0 20px 56px rgba(0,0,0,0.5); }
+    .feature-card:hover::before { height: 100%; }
+
+    .fc-numeral {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 2.2rem; color: var(--crimson);
+      opacity: 0.7; line-height: 1;
+      margin-bottom: 1.25rem;
+    }
+    .fc-title {
+      font-family: 'Cinzel', serif; font-size: 1rem;
+      font-weight: 600; color: var(--white);
+      margin-bottom: 0.75rem; letter-spacing: 0.03em;
+    }
+    .fc-desc {
+      font-size: 0.92rem; color: rgba(255,255,255,0.5);
+      line-height: 1.68; margin-bottom: 1.75rem;
+    }
+    .fc-link {
+      font-family: 'Cinzel', serif; font-size: 0.6rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+    }
+
+    /* ─── PHOTO GALLERY ──────────────────────────────────────────────────── */
+    .photo-section { padding: 0 0 5.5rem; }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      grid-template-rows: 300px 300px;
+      gap: 6px;
+    }
+
+    .photo-item {
+      position: relative; overflow: hidden; border-radius: 2px;
+      background: var(--ink-mid);
+    }
+    .photo-item--tall { grid-row: span 2; }
+
+    .photo-item img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform 0.55s ease;
+    }
+    .photo-item:hover img { transform: scale(1.04); }
+
+    .photo-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(8,15,26,0.92) 80%);
+      padding: 3rem 1.25rem 1.1rem;
+      transform: translateY(calc(100% - 2.8rem));
+      transition: transform 0.35s ease;
+    }
+    .photo-item:hover .photo-caption { transform: translateY(0); }
+
+    .photo-cat {
+      font-family: 'Cinzel', serif; font-size: 0.56rem;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); display: block; margin-bottom: 0.3rem;
+    }
+    .photo-label {
+      font-family: 'Cinzel', serif; font-size: 0.9rem;
+      font-weight: 600; color: var(--white); display: block;
+    }
+    .photo-sub {
+      font-size: 0.8rem; color: rgba(255,255,255,0.55);
+      display: block; margin-top: 0.2rem;
+      opacity: 0; transition: opacity 0.3s 0.05s;
+    }
+    .photo-item:hover .photo-sub { opacity: 1; }
+
+    @media (max-width: 820px) {
+      .photo-grid { grid-template-columns: 1fr; grid-template-rows: 260px 220px 220px; }
+      .photo-item--tall { grid-row: span 1; }
+    }
+
+    /* ─── LATEST STRIP ────────────────────────────────────────────────────── */
+    .latest-strip {
+      background: rgba(14,28,46,0.45);
+      border-top: 1px solid var(--border-xs);
+      border-bottom: 1px solid var(--border-xs);
+    }
+
+    /* ─── QUOTE ───────────────────────────────────────────────────────────── */
+    .quote-section { padding: 5rem 0; }
+    .quote-text {
+      font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+      line-height: 1.75; color: var(--gold-light);
+      font-style: italic; margin-bottom: 1.5rem;
+      font-family: 'EB Garamond', serif;
+    }
+    .quote-cite {
+      font-family: 'Cinzel', serif; font-size: 0.62rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--text-muted); font-style: normal;
+    }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-text { padding: 4rem 1.5rem 2rem; }
+      .hero-image { height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">
+    <span class="nav-cross">☩</span>
+    <div class="nav-name-wrap">
+      <span class="nav-name">Theodhor Sadikja</span>
+      <span class="nav-subtitle">Teolog · Protopsalt</span>
+    </div>
+  </a>
+  <button class="nav-toggle" onclick="this.nextElementSibling.classList.toggle('open')">Menu</button>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Ballina</a></li>
+    <li><a href="sermons.html">Predikime</a></li>
+    <li><a href="videos.html">Video</a></li>
+    <li><a href="articles.html">Artikuj</a></li>
+    <li><a href="about.html">Rreth meje</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ──────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Kisha Ap. Pavli dhe Shën Asti · Durrës</span>
+    </div>
+    <h1 class="hero-name">
+      Theodhor
+      <span>Sadikja</span>
+    </h1>
+    <p class="hero-role">Teolog &nbsp;·&nbsp; Protopsalt &nbsp;·&nbsp; Lektor</p>
+    <p class="hero-desc">
+      Shërbëtor i Fjalës dhe i Melodisë — predikime, himne byzantine
+      dhe studime teologjike në shërbim të Kishës Orthodhokse
+      Autoqefale të Shqipërisë.
+    </p>
+    <div class="hero-cta">
+      <a href="sermons.html" class="btn btn-gold">Predikimet</a>
+      <a href="about.html" class="btn btn-outline">Rreth meje</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <div class="hero-frame">
+      <div class="hero-frame-corner tl"></div>
+      <div class="hero-frame-corner tr"></div>
+      <div class="hero-frame-corner bl"></div>
+      <div class="hero-frame-corner br"></div>
+    </div>
+    <img src="img/dhori2.jpeg" alt="Theodhor Sadikja duke dhënë leksion">
+  </div>
+</section>
+
+<!-- ─── SECTIONS ──────────────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header text-center fade-up" style="margin-bottom:3rem;">
+      <span class="section-label">Eksploro</span>
+      <h2 class="section-title">Veprimtaria</h2>
+      <div class="ornament mt-4"><span class="ornament-symbol">☩</span></div>
+    </div>
+
+    <div class="grid-3 fade-up">
+      <a href="sermons.html" class="feature-card">
+        <div class="fc-numeral">I</div>
+        <div class="fc-title">Predikime</div>
+        <p class="fc-desc">Homili dhe predikime kishtare — reflektime mbi shkrimin e shenjtë dhe jetën shpirtërore orthodhokse.</p>
+        <span class="fc-link">Lexo predikimet &rarr;</span>
+      </a>
+      <a href="videos.html" class="feature-card">
+        <div class="fc-numeral">II</div>
+        <div class="fc-title">Korali & Psalmodia</div>
+        <p class="fc-desc">Regjistrimet nga shërbesa liturgjike, himnet byzantine dhe psalmodia e korit të kishës.</p>
+        <span class="fc-link">Shiko videot &rarr;</span>
+      </a>
+      <a href="articles.html" class="feature-card">
+        <div class="fc-numeral">III</div>
+        <div class="fc-title">Studime & Artikuj</div>
+        <p class="fc-desc">Punime akademike mbi teologjinë, etikën e krishterë dhe filozofinë patristike.</p>
+        <span class="fc-link">Lexo artikujt &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PHOTO GALLERY ──────────────────────────────────────────────────────── -->
+<section class="photo-section">
+  <div class="container">
+    <div class="section-header text-center fade-up" style="margin-bottom:2.5rem;">
+      <span class="section-label">Momente</span>
+      <h2 class="section-title">Në Fushën e Punës</h2>
+      <div class="ornament mt-4"><span class="ornament-symbol">☩</span></div>
+    </div>
+    <div class="photo-grid fade-up">
+
+      <div class="photo-item photo-item--tall">
+        <img src="img/dhori3.jpeg" alt="Psalmodia Byzantine">
+        <div class="photo-caption">
+          <span class="photo-cat">Psalmodia Byzantine</span>
+          <span class="photo-label">Shërbesa Liturgjike</span>
+          <span class="photo-sub">Psalmodia · Kisha "Ap. Pavli dhe Shën Asti", Durrës</span>
+        </div>
+      </div>
+
+      <div class="photo-item">
+        <img src="img/dhori7.jpeg" alt="Prezantim Akademik UAMD">
+        <div class="photo-caption">
+          <span class="photo-cat">Akademia</span>
+          <span class="photo-label">Prezantim Universitar</span>
+          <span class="photo-sub">Universiteti Aleksandër Moisiu, Durrës</span>
+        </div>
+      </div>
+
+      <div class="photo-item">
+        <img src="img/dhori6.jpeg" alt="Shërbesa Kishtare">
+        <div class="photo-caption">
+          <span class="photo-cat">Liturgji</span>
+          <span class="photo-label">Analogjioni i Kishës</span>
+          <span class="photo-sub">Leximi liturgjik · Kisha Orthodhokse</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── LATEST ─────────────────────────────────────────────────────────────── -->
+<section class="section latest-strip">
+  <div class="container">
+    <div class="fade-up" style="margin-bottom:3rem;">
+      <span class="section-label">Të fundit</span>
+      <h2 class="section-title">Publikime të reja</h2>
+      <div class="ornament mt-4"><span class="ornament-symbol">☩</span></div>
+    </div>
+    <div id="latestGrid" class="grid-2 fade-up"></div>
+  </div>
+</section>
+
+<!-- ─── QUOTE ──────────────────────────────────────────────────────────────── -->
+<section class="quote-section">
+  <div class="container text-center">
+    <div class="fade-up" style="max-width:620px;margin:0 auto;">
+      <div class="ornament"><span class="ornament-symbol">☩</span></div>
+      <blockquote>
+        <p class="quote-text">
+          "Perëndia është dashuri dhe ai që qëndron në dashuri
+          qëndron në Perëndi dhe Perëndia qëndron në të."
+        </p>
+        <cite class="quote-cite">1 Joanit 4 : 16</cite>
+      </blockquote>
+      <div class="ornament mt-4"><span class="ornament-symbol">☩</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-cross">☩</span>
+  <p>Theodhor Sadikja &nbsp;&mdash;&nbsp; Teolog &amp; Protopsalt</p>
+  <p>Kisha &ldquo;Ap. Pavli dhe Shën Asti&rdquo; &nbsp;&middot;&nbsp; Durrës, Shqipëri</p>
+</footer>
+
+<script src="data.js"></script>
+<script>
+  // Latest content
+  function renderLatest() {
+    const sermons  = SiteData.getAll('sermons').slice(0, 2).map(s => ({ ...s, _type: 'sermons',  _label: 'Predikim' }));
+    const articles = SiteData.getAll('articles').slice(0, 2).map(a => ({ ...a, _type: 'articles', _label: 'Artikull' }));
+    const all = [...sermons, ...articles].sort((a, b) => b.id - a.id).slice(0, 4);
+    const grid = document.getElementById('latestGrid');
+    if (!all.length) { grid.innerHTML = '<p style="color:var(--text-muted);font-style:italic;">Akoma nuk ka publikime.</p>'; return; }
+    grid.innerHTML = all.map(item => `
+      <a href="${item._type}.html?id=${item.id}" class="card">
+        <div class="card-label">${item._label} &nbsp;&middot;&nbsp; ${item.date || item.category || ''}</div>
+        <div class="card-title">${item.title}</div>
+        <div class="card-excerpt">${item.abstract || item.excerpt || ''}</div>
+        <div class="card-arrow">Lexo m&euml; shu&euml; &rarr;</div>
+      </a>`).join('');
+  }
+
+  // Scroll animations
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 100); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  renderLatest();
+</script>
+</body>
+</html>

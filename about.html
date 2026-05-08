@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rreth meje – Theodhor Sadikja</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .about-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 5rem;
+      align-items: start;
+      padding-bottom: 6rem;
+    }
+
+    /* Sidebar */
+    .about-sidebar { position: sticky; top: 82px; }
+
+    .about-photo {
+      aspect-ratio: 3/4;
+      background: var(--ink-mid);
+      border: 1px solid var(--border-s);
+      border-radius: 3px;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 1rem;
+      overflow: hidden;
+    }
+    .about-photo::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(192,148,40,0.04) 0%, transparent 50%);
+    }
+    .photo-corner { position: absolute; width: 18px; height: 18px; }
+    .photo-corner.tl { top: 0.75rem; left: 0.75rem; border-top: 1px solid var(--gold-dim); border-left: 1px solid var(--gold-dim); }
+    .photo-corner.tr { top: 0.75rem; right: 0.75rem; border-top: 1px solid var(--gold-dim); border-right: 1px solid var(--gold-dim); }
+    .photo-corner.bl { bottom: 0.75rem; left: 0.75rem; border-bottom: 1px solid var(--gold-dim); border-left: 1px solid var(--gold-dim); }
+    .photo-corner.br { bottom: 0.75rem; right: 0.75rem; border-bottom: 1px solid var(--gold-dim); border-right: 1px solid var(--gold-dim); }
+
+    .photo-ph-cross { font-size: 2.5rem; color: var(--gold-dim); opacity: 0.3; z-index: 1; }
+    .photo-ph-text {
+      font-family: 'Cinzel', serif; font-size: 0.55rem;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold-dim); opacity: 0.5; z-index: 1;
+    }
+
+    .about-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 30%;
+      display: block; z-index: 1; position: relative;
+    }
+
+    .name-block { margin-top: 1.5rem; text-align: center; }
+    .name-block h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.3rem; color: var(--white); margin-bottom: 0.4rem;
+    }
+    .name-block p {
+      font-family: 'Cinzel', serif; font-size: 0.6rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+    }
+
+    /* Content */
+    .about-content h2 {
+      font-family: 'Cinzel', serif; font-size: 1.3rem;
+      color: var(--gold-light); margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem; border-bottom: 1px solid var(--border-s);
+    }
+
+    .bio p { font-size: 1.08rem; line-height: 1.88; color: rgba(255,255,255,0.82); margin-bottom: 1.25rem; }
+
+    /* Timeline */
+    .timeline { padding-left: 2rem; position: relative; }
+    .timeline::before {
+      content: ''; position: absolute;
+      left: 0; top: 0.5rem; bottom: 0.5rem;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold-dim), transparent);
+    }
+    .tl-item {
+      position: relative; margin-bottom: 2.25rem;
+      opacity: 0; transform: translateX(-10px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .tl-item.visible { opacity: 1; transform: translateX(0); }
+    .tl-dot {
+      position: absolute; left: -2rem; top: 0.45rem;
+      width: 8px; height: 8px;
+      background: var(--gold); border-radius: 50%;
+      border: 2px solid var(--ink);
+    }
+    .tl-year {
+      font-family: 'Cinzel', serif; font-size: 0.6rem;
+      letter-spacing: 0.2em; color: var(--gold); margin-bottom: 0.3rem;
+    }
+    .tl-title {
+      font-size: 1.05rem; font-weight: 600; color: var(--white);
+      margin-bottom: 0.2rem; line-height: 1.35;
+    }
+    .tl-place { font-size: 0.88rem; color: var(--text-muted); font-style: italic; }
+
+    /* Activity photos */
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-top: 1rem;
+    }
+    .activity-photo {
+      position: relative; overflow: hidden; border-radius: 2px;
+      aspect-ratio: 1/1; background: var(--ink-mid);
+    }
+    .activity-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 18%;
+      display: block; transition: transform 0.5s ease;
+    }
+    .activity-photo:hover img { transform: scale(1.05); }
+    .activity-photo-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(8,15,26,0.88));
+      padding: 1.5rem 0.85rem 0.65rem;
+      font-family: 'Cinzel', serif; font-size: 0.55rem;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+    }
+
+    /* Fields grid */
+    .fields-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .field-item {
+      background: rgba(28,16,9,0.65);
+      border: 1px solid var(--border-s);
+      border-radius: 3px; padding: 1.5rem;
+    }
+    .field-numeral {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.5rem; color: var(--crimson);
+      opacity: 0.75; margin-bottom: 0.75rem;
+    }
+    .field-title {
+      font-family: 'Cinzel', serif; font-size: 0.78rem;
+      color: var(--gold-light); letter-spacing: 0.05em; margin-bottom: 0.4rem;
+    }
+    .field-desc { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+    @media (max-width: 900px) {
+      .about-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-sidebar { position: static; }
+      .about-photo { max-width: 280px; margin: 0 auto; aspect-ratio: 1/1; }
+      .fields-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">
+    <span class="nav-cross">☩</span>
+    <div class="nav-name-wrap">
+      <span class="nav-name">Theodhor Sadikja</span>
+      <span class="nav-subtitle">Teolog · Protopsalt</span>
+    </div>
+  </a>
+  <button class="nav-toggle" onclick="this.nextElementSibling.classList.toggle('open')">Menu</button>
+  <ul class="nav-links">
+    <li><a href="index.html">Ballina</a></li>
+    <li><a href="sermons.html">Predikime</a></li>
+    <li><a href="videos.html">Video</a></li>
+    <li><a href="articles.html">Artikuj</a></li>
+    <li><a href="about.html" class="active">Rreth meje</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <span class="section-label">Biografi</span>
+    <h1 class="section-title">Rreth Theodhor Sadikjas</h1>
+    <div class="ornament mt-4"><span class="ornament-symbol">☩</span></div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="about-layout">
+
+    <!-- Sidebar -->
+    <div class="about-sidebar">
+      <div class="about-photo">
+        <div class="photo-corner tl"></div>
+        <div class="photo-corner tr"></div>
+        <div class="photo-corner bl"></div>
+        <div class="photo-corner br"></div>
+        <img src="img/portrait.jpeg" alt="Theodhor Sadikja">
+      </div>
+      <div class="name-block">
+        <h2>Theodhor Sadikja</h2>
+        <p>Teolog &nbsp;&middot;&nbsp; Protopsalt</p>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="about-content">
+
+      <h2>Kush jam</h2>
+      <div class="bio">
+        <p>Theodhor Sadikja është teolog dhe protopsalt i kishës <em>"Ap. Pavli dhe Shën Asti"</em> në Durrës. Me një formim akademik të gjerë që shtrihet nga teologjia orthodhokse deri në filozofi dhe shkencat sociale, ai ndërthur traditën kishtare me mendimin bashkëkohor.</p>
+        <p>Veprimtaria e tij kishtare përfshin drejtimin e psalmodisë liturgjike sipas traditës byzantine, predikimin e fjalës së Ungjillit dhe ruajtjen e trashëgimisë muzikore kishtare të Kishës Orthodhokse Autoqefale të Shqipërisë.</p>
+        <p>Paralelisht me shërbimin kishtar, Theodhor është i angazhuar si lektor dhe studiues, duke kontribuar në reflektimin akademik mbi etikën e krishterë, teologjinë patristike dhe filozofinë e krahasuar të traditave Lindore dhe Perëndimore.</p>
+      </div>
+
+      <div class="ornament" style="margin:2.5rem 0;"><span class="ornament-symbol">☩</span></div>
+
+      <h2>Arsimimi</h2>
+      <div class="timeline" id="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2004</div>
+          <div class="tl-title">Shkolla e Mesme Jopublike "Kryqi i Nderuar"</div>
+          <div class="tl-place">Gjirokastër, Shqipëri</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2008</div>
+          <div class="tl-title">Akademia Teologjike "Ngjallja e Krishtit"</div>
+          <div class="tl-place">Shën Vlash, Durrës &mdash; Studime teologjike orthodhokse</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2013</div>
+          <div class="tl-title">Universiteti Kombëtar Kapodistrian i Athinës</div>
+          <div class="tl-place">Athinë, Greqi &mdash; Studime plotësuese universitare</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2023</div>
+          <div class="tl-title">Bachelor "Filozofi &ndash; Sociologji"</div>
+          <div class="tl-place">Departamenti i Sociologjisë &middot; UAMD, Durrës</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">Aktual</div>
+          <div class="tl-title">MSc "Mësues i Shkencave Sociale"</div>
+          <div class="tl-place">Departamenti i Psikologjisë &middot; UAMD, Durrës</div>
+        </div>
+      </div>
+
+      <div class="ornament" style="margin:2.5rem 0;"><span class="ornament-symbol">☩</span></div>
+
+      <h2>Fushat e veprimtarisë</h2>
+      <div class="fields-grid">
+        <div class="field-item">
+          <div class="field-numeral">I</div>
+          <div class="field-title">Psalmodia Byzantine</div>
+          <div class="field-desc">Drejtues i psalmokëndimit liturgjik sipas traditës muzikore byzantine në kishën e Durrësit.</div>
+        </div>
+        <div class="field-item">
+          <div class="field-numeral">II</div>
+          <div class="field-title">Predikime Kishtare</div>
+          <div class="field-desc">Homili dhe predikime mbi shkrimin e shenjtë dhe jetën shpirtërore orthodhokse.</div>
+        </div>
+        <div class="field-item">
+          <div class="field-numeral">III</div>
+          <div class="field-title">Teologji Akademike</div>
+          <div class="field-desc">Studime mbi etikën e krishterë, filozofinë patristike dhe traditën Lindore&ndash;Perëndimore.</div>
+        </div>
+        <div class="field-item">
+          <div class="field-numeral">IV</div>
+          <div class="field-title">Mësimdhënie</div>
+          <div class="field-desc">Lektor dhe kontribues akademik pranë Universitetit Aleksandër Moisiu, Durrës.</div>
+        </div>
+      </div>
+
+      <div class="ornament" style="margin:2.5rem 0;"><span class="ornament-symbol">☩</span></div>
+
+      <h2>Fotogaleri</h2>
+      <div class="activity-grid">
+        <div class="activity-photo">
+          <img src="img/dhori1.jpeg" alt="Seminar">
+          <span class="activity-photo-label">Seminar Akademik</span>
+        </div>
+        <div class="activity-photo">
+          <img src="img/dhori8.jpeg" alt="Sesion studimi">
+          <span class="activity-photo-label">Sesion Studimi</span>
+        </div>
+        <div class="activity-photo">
+          <img src="img/dhori4.jpeg" alt="Hulumtim">
+          <span class="activity-photo-label">Hulumtim & Shkrim</span>
+        </div>
+        <div class="activity-photo">
+          <img src="img/dhori5.jpeg" alt="Bashkëpunim">
+          <span class="activity-photo-label">Bashkëpunim Akademik</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-cross">☩</span>
+  <p>Theodhor Sadikja &nbsp;&mdash;&nbsp; Teolog &amp; Protopsalt</p>
+  <p>Kisha &ldquo;Ap. Pavli dhe Shën Asti&rdquo; &nbsp;&middot;&nbsp; Durrës, Shqipëri</p>
+</footer>
+
+<script src="data.js"></script>
+<script>
+  const items = document.querySelectorAll('.tl-item');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 100); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  items.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
